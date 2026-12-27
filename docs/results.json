@@ -1,0 +1,49 @@
+[
+  {
+    "config": "configs/subscription.yaml",
+    "name": "northstar_saas",
+    "kind": "subscription",
+    "cutoff": 17,
+    "metrics": {
+      "n_rows": 108,
+      "revenue_mape": 0.020863,
+      "revenue_bias": 0.001429,
+      "active_mape": 0.014094,
+      "monthly_revenue_mape": 0.003443,
+      "actual_forecast_revenue": 1362392.02462,
+      "predicted_forecast_revenue": 1364338.934336,
+      "cac": 181.881331,
+      "ltv": 531.297455,
+      "ltv_cac": 2.921121,
+      "payback_months": 5.0
+    },
+    "stress": {
+      "cac": 209.163531,
+      "ltv": 477.337885,
+      "ltv_cac": 2.282128,
+      "payback_months": 6.0
+    }
+  },
+  {
+    "config": "configs/credit.yaml",
+    "name": "prime_card_vintages",
+    "kind": "credit",
+    "cutoff": 15,
+    "metrics": {
+      "n_rows": 96,
+      "dq_mape": 0.057458,
+      "dq_bias": 0.012548,
+      "open_mape": 0.013455,
+      "monthly_dq_mape": 0.013512,
+      "actual_forecast_dq": 41550545.958051,
+      "predicted_forecast_dq": 42071902.532688,
+      "roll_current_to_dpd30": 0.058537,
+      "roll_dpd90_to_default": 0.299935
+    },
+    "stress": {
+      "dq_horizon": 8516913.776429,
+      "base_dq_horizon": 6505413.829657,
+      "default_horizon": 6937386.705556
+    }
+  }
+]

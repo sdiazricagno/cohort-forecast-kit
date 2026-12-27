@@ -1,0 +1,35 @@
+[project]
+name = "cohort-forecast"
+version = "1.0.0"
+description = "Config-driven cohort retention, roll-rate, LTV/CAC and backtested forecasts"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Santiago Diaz Ricagno" }]
+dependencies = [
+  "numpy==2.5.4",
+  "pandas==3.1.1",
+  "matplotlib==3.11.2",
+  "pyyaml==6.0.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "ruff==0.17.4"]
+
+[project.scripts]
+cohort-forecast = "cohort_forecast.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+src = ["src", "tests", "run_forecast.py"]
