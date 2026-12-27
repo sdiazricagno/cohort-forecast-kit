@@ -1,0 +1,65 @@
+venture:
+  name: saas_subscription
+  kind: subscription
+  seed: 7
+  currency: USD
+  as_of: 2026-12-01
+
+data:
+  source: synthetic
+  synthetic:
+    start_month: 2024-01-01
+    n_cohorts: 24
+    max_age: 18
+    cohort_size: 280
+    size_jitter: 0.09
+    arpu: 92
+    monthly_churn: 0.045
+    expansion_rate: 0.018
+    contraction_rate: 0.007
+
+retention:
+  model: sbg
+  discount_rate_annual: 0.10
+  horizon_months: 24
+
+markov:
+  enabled: false
+
+economics:
+  cac: 410
+  gross_margin: 0.79
+  arpu: 92
+
+scenarios:
+  - name: base
+  - name: churn_shock
+    churn_mult: 1.35
+    retention_mult: 0.92
+  - name: expansion_slowdown
+    retention_mult: 0.97
+    aov_mult: 0.94
+    yield_mult: 0.95
+  - name: cac_inflation
+    cac_mult: 1.20
+    churn_mult: 1.10
+
+monte_carlo:
+  n_draws: 80
+  seed: 7
+  retention_sigma: 0.04
+  roll_sigma: 0.02
+  revenue_sigma: 0.05
+
+backtest:
+  min_train_months: 10
+  horizon: 4
+  step: 2
+  target: revenue
+  drift_age: 3
+  drift_threshold: 0.05
+
+forecast:
+  horizon: 12
+
+output_dir: outputs

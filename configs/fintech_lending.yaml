@@ -1,0 +1,136 @@
+venture:
+  name: fintech_lending
+  kind: lending
+  seed: 42
+  currency: USD
+  as_of: 2026-12-01
+
+data:
+  source: synthetic
+  synthetic:
+    start_month: 2024-01-01
+    n_cohorts: 24
+    max_age: 18
+    cohort_size: 640
+    size_jitter: 0.07
+    avg_balance: 4200
+    unemployment_path:
+      - 0.037
+      - 0.038
+      - 0.038
+      - 0.039
+      - 0.040
+      - 0.041
+      - 0.041
+      - 0.042
+      - 0.043
+      - 0.044
+      - 0.045
+      - 0.046
+      - 0.047
+      - 0.048
+      - 0.049
+      - 0.050
+      - 0.051
+      - 0.052
+      - 0.051
+      - 0.050
+      - 0.049
+      - 0.048
+      - 0.047
+      - 0.046
+    rate_path:
+      - 0.045
+      - 0.045
+      - 0.046
+      - 0.046
+      - 0.047
+      - 0.048
+      - 0.048
+      - 0.049
+      - 0.050
+      - 0.050
+      - 0.051
+      - 0.051
+      - 0.050
+      - 0.049
+      - 0.048
+      - 0.047
+      - 0.046
+      - 0.045
+      - 0.044
+      - 0.043
+      - 0.043
+      - 0.042
+      - 0.042
+      - 0.041
+    transition_matrix:
+      - [0.938, 0.022, 0.000, 0.000, 0.000, 0.040]
+      - [0.430, 0.370, 0.140, 0.000, 0.000, 0.060]
+      - [0.130, 0.190, 0.430, 0.180, 0.015, 0.055]
+      - [0.050, 0.060, 0.110, 0.500, 0.230, 0.050]
+      - [0.000, 0.000, 0.000, 0.000, 1.000, 0.000]
+      - [0.000, 0.000, 0.000, 0.000, 0.000, 1.000]
+
+retention:
+  model: weibull
+  discount_rate_annual: 0.12
+  horizon_months: 24
+
+markov:
+  enabled: true
+  states: [Current, 30DPD, 60DPD, 90DPD, Charge-off, Paid-off]
+  absorbing: [Charge-off, Paid-off]
+  performing: [Current]
+  delinquent: [30DPD, 60DPD, 90DPD]
+  laplace: 0.25
+
+economics:
+  cac: 165
+  gross_margin: 0.62
+  net_interest_yield_annual: 0.148
+  cost_of_funds_annual: 0.052
+  servicing_rate_annual: 0.015
+  recovery_rate: 0.18
+  expected_loss_rate: 0.065
+
+scenarios:
+  - name: base
+  - name: unemployment_shock
+    unemployment_delta: 0.025
+    unemployment_elasticity: 6.0
+    roll_forward_mult: 1.15
+    churn_mult: 1.08
+  - name: rate_shock
+    rate_delta: 0.02
+    rate_elasticity: 2.5
+    yield_mult: 0.96
+    roll_forward_mult: 1.10
+  - name: combined_stress
+    unemployment_delta: 0.03
+    rate_delta: 0.015
+    unemployment_elasticity: 6.0
+    rate_elasticity: 2.5
+    roll_forward_mult: 1.25
+    retention_mult: 0.94
+    cac_mult: 1.08
+
+monte_carlo:
+  n_draws: 80
+  seed: 42
+  retention_sigma: 0.035
+  roll_sigma: 0.05
+  revenue_sigma: 0.04
+
+backtest:
+  min_train_months: 10
+  horizon: 4
+  step: 2
+  target: revenue
+  drift_age: 3
+  drift_threshold: 0.06
+
+forecast:
+  horizon: 12
+
+output_dir: outputs

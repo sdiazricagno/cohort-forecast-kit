@@ -1,0 +1,65 @@
+venture:
+  name: ecommerce_repeat
+  kind: ecommerce
+  seed: 99
+  currency: USD
+  as_of: 2026-12-01
+
+data:
+  source: synthetic
+  synthetic:
+    start_month: 2024-01-01
+    n_cohorts: 24
+    max_age: 18
+    cohort_size: 900
+    size_jitter: 0.10
+    aov: 64
+    repeat_rate: 0.34
+    repeat_decay: 0.11
+    seasonal_amplitude: 0.18
+
+retention:
+  model: weibull
+  discount_rate_annual: 0.11
+  horizon_months: 18
+
+markov:
+  enabled: false
+
+economics:
+  cac: 28
+  gross_margin: 0.41
+  aov: 64
+
+scenarios:
+  - name: base
+  - name: retention_stress
+    retention_mult: 0.88
+    churn_mult: 1.25
+  - name: seasonal_downside
+    seasonal_stress: -0.12
+    aov_mult: 0.93
+  - name: cac_and_aov_stress
+    cac_mult: 1.18
+    aov_mult: 0.90
+    retention_mult: 0.95
+
+monte_carlo:
+  n_draws: 80
+  seed: 99
+  retention_sigma: 0.045
+  roll_sigma: 0.02
+  revenue_sigma: 0.06
+
+backtest:
+  min_train_months: 10
+  horizon: 4
+  step: 2
+  target: revenue
+  drift_age: 3
+  drift_threshold: 0.05
+
+forecast:
+  horizon: 12
+
+output_dir: outputs
